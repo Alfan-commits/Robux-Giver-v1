@@ -1,0 +1,193 @@
+--// Robux Giver 🤑 + Key System + Title Player
+-- Owner: Tora_ismeReal0
+
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+local player = Players.LocalPlayer
+
+-- // Fungsi notifikasi Roblox style
+local function RobloxNotif(msg)
+    StarterGui:SetCore("SendNotification", {
+        Title = "Robux Giver 🤑",
+        Text = msg,
+        Duration = 5
+    })
+end
+
+-- // Title di atas kepala player
+local function addTitle(char)
+    if char:FindFirstChild("Head") then
+        if char.Head:FindFirstChild("PlayerTitle") then
+            char.Head.PlayerTitle:Destroy()
+        end
+
+        local billboard = Instance.new("BillboardGui")
+        billboard.Name = "PlayerTitle"
+        billboard.Size = UDim2.new(0, 200, 0, 50)
+        billboard.StudsOffset = Vector3.new(0, 2.5, 0)
+        billboard.AlwaysOnTop = true
+        billboard.Parent = char.Head
+
+        local title = Instance.new("TextLabel", billboard)
+        title.Size = UDim2.new(1, 0, 1, 0)
+        title.BackgroundTransparency = 1
+        title.Font = Enum.Font.Cartoon
+        title.TextSize = 20
+        title.TextStrokeTransparency = 0.5
+
+        if player.Name == "Tora_ismeReal0" then
+            title.Text = "👑 Owner: " .. player.Name
+            task.spawn(function()
+                local hue = 0
+                while title.Parent do
+                    hue = (hue + 0.01) % 1
+                    title.TextColor3 = Color3.fromHSV(hue, 1, 1)
+                    task.wait(0.05)
+                end
+            end)
+        else
+            title.Text = "👤 Guest: " .. player.Name
+            title.TextColor3 = Color3.fromRGB(170, 170, 170)
+        end
+    end
+end
+
+player.CharacterAdded:Connect(function(char)
+    char:WaitForChild("Head")
+    addTitle(char)
+end)
+if player.Character and player.Character:FindFirstChild("Head") then
+    addTitle(player.Character)
+end
+
+-- // ScreenGui untuk Key System
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+local KeyFrame = Instance.new("Frame", ScreenGui)
+KeyFrame.Size = UDim2.new(0, 250, 0, 150)
+KeyFrame.Position = UDim2.new(0.35, 0, 0.35, 0)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+KeyFrame.Active = true
+KeyFrame.BorderSizePixel = 0
+
+local Title = Instance.new("TextLabel", KeyFrame)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundTransparency = 1
+Title.Text = "🔑 Enter Key"
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local KeyBox = Instance.new("TextBox", KeyFrame)
+KeyBox.Size = UDim2.new(0.8, 0, 0, 35)
+KeyBox.Position = UDim2.new(0.1, 0, 0.4, 0)
+KeyBox.PlaceholderText = "Masukkan Key..."
+KeyBox.Text = ""
+KeyBox.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+KeyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.TextSize = 16
+
+local ConfirmBtn = Instance.new("TextButton", KeyFrame)
+ConfirmBtn.Size = UDim2.new(0.5, 0, 0, 35)
+ConfirmBtn.Position = UDim2.new(0.25, 0, 0.75, 0)
+ConfirmBtn.Text = "Confirm"
+ConfirmBtn.Font = Enum.Font.GothamBold
+ConfirmBtn.TextSize = 18
+ConfirmBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+ConfirmBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- // GUI Robux Giver
+local function LoadMainGUI()
+    KeyFrame:Destroy()
+
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "RobuxGiverGUI"
+    screenGui.Parent = player:WaitForChild("PlayerGui")
+    screenGui.ResetOnSpawn = false
+
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Size = UDim2.new(0, 320, 0, 200)
+    mainFrame.Position = UDim2.new(0.35, 0, 0.3, 0)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    mainFrame.BorderSizePixel = 0
+    mainFrame.Active = true
+    mainFrame.Draggable = true
+    mainFrame.Parent = screenGui
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 40)
+    title.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+    title.Font = Enum.Font.SourceSansBold
+    title.TextSize = 22
+    title.Parent = mainFrame
+
+    local username = player.Name
+    if username == "Tora_ismeReal0" then
+        title.Text = "👑 Owner: " .. username
+        task.spawn(function()
+            local hue = 0
+            while task.wait(0.1) do
+                hue = (hue + 0.02) % 1
+                title.TextColor3 = Color3.fromHSV(hue, 1, 1)
+            end
+        end)
+    else
+        title.Text = "👤 Guest: " .. username
+        title.TextColor3 = Color3.fromRGB(170, 170, 170)
+    end
+
+    local robuxBox = Instance.new("TextBox")
+    robuxBox.Size = UDim2.new(0.8, 0, 0, 40)
+    robuxBox.Position = UDim2.new(0.1, 0, 0.35, 0)
+    robuxBox.PlaceholderText = "Masukkan jumlah Robux"
+    robuxBox.Text = ""
+    robuxBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    robuxBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    robuxBox.Font = Enum.Font.SourceSans
+    robuxBox.TextSize = 18
+    robuxBox.Parent = mainFrame
+
+    local giveBtn = Instance.new("TextButton")
+    giveBtn.Size = UDim2.new(0.8, 0, 0, 40)
+    giveBtn.Position = UDim2.new(0.1, 0, 0.65, 0)
+    giveBtn.Text = "Give Robux 💸"
+    giveBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+    giveBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    giveBtn.Font = Enum.Font.SourceSansBold
+    giveBtn.TextSize = 18
+    giveBtn.Parent = mainFrame
+
+    local notif = Instance.new("TextLabel")
+    notif.Size = UDim2.new(1, 0, 0, 30)
+    notif.Position = UDim2.new(0, 0, 1, 5)
+    notif.BackgroundTransparency = 1
+    notif.Text = ""
+    notif.TextColor3 = Color3.fromRGB(255, 255, 0)
+    notif.Font = Enum.Font.SourceSansBold
+    notif.TextSize = 18
+    notif.Parent = mainFrame
+
+    giveBtn.MouseButton1Click:Connect(function()
+        local amount = robuxBox.Text
+        if amount ~= "" then
+            notif.Text = "Tora_ismeReal0 Has Give You Robux " .. amount .. " 🤑"
+            StarterGui:SetCore("SendNotification", {
+                Title = "Owner Has Give You Robux 🤑",
+                Text = "Liat Robux Mu 5 hari lagi 🤑🤑",
+                Duration = 5
+            })
+        else
+            notif.Text = "⚠️ Masukkan angka Robux dulu!"
+        end
+    end)
+end
+
+-- // Cek Key
+ConfirmBtn.MouseButton1Click:Connect(function()
+    if KeyBox.Text == "RobloxIsFun" then
+        RobloxNotif("✅ Key Benar! Membuka GUI...")
+        LoadMainGUI()
+    else
+        RobloxNotif("❌ Key Salah, coba lagi!")
+    end
+end)
